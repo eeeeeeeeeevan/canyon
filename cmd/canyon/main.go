@@ -60,6 +60,9 @@ func main() {
 	if err := db.Save(); err != nil {
 		fatal("failed to save database", err)
 	}
+	if err := db.Close(); err != nil {
+		fatal("failed to close database", err)
+	}
 }
 
 func usage() {

@@ -155,8 +155,7 @@ func (s *Server) handle(request *protocol.Request, authenticated *bool) protocol
 		return protocol.Succeeded(map[string]any{"table": table})
 
 	case protocol.DeleteTable:
-		s.db.DropTable(request.Table)
-		return protocol.OK
+		return respond(s.db.DropTable(request.Table))
 
 	case protocol.List:
 		keys, err := s.db.Keys(request.Table)
@@ -177,8 +176,7 @@ func (s *Server) handle(request *protocol.Request, authenticated *bool) protocol
 		})
 
 	case protocol.Delete:
-		s.db.Delete(request.Table, request.Key)
-		return protocol.OK
+		return respond(s.db.Delete(request.Table, request.Key))
 
 	case protocol.Insert:
 		insert := protocol.InsertValue{Data: request.Data, Lifetime: request.Lifetime}

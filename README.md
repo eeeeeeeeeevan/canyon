@@ -31,6 +31,8 @@ A db holds named tables. a table holds the kv pairs. values can be string, int64
 
 the db is in msgpack, written to a flatfile per an interval (see autosave_interval) and on shutdown/SIGTERM/SIGINT.
 
+transactions are appended to a WAL and fsync'd before it goes into memory for redundancy.
+
 ## Usage
 see above for basic usage, or look at ./example/main.go.
 
