@@ -106,6 +106,6 @@ key = ""
 
 ## Roadmap
 - [ ] LRU eviction
-- [ ] WAL
+- [x] WAL
 - [ ] (maybe) background ttl
 - [ ] Shards (just take old code and put it here)
